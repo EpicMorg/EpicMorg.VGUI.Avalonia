@@ -24,6 +24,10 @@
         <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Label.axaml" />
         <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/ListBox.axaml" />
         <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/VguiWindow.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Menu.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/TabControl.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Slider.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Misc.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>

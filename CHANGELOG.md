@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Menu, context menu and menu flyouts (Cut / Copy / Paste in text boxes) in VGUI style:
+  `Menu.FgColor`, `Menu.ArmedBgColor`, `Menu.DividerColor`, raised popup.
+- `TabControl` styled as a VGUI property sheet (`PropertySheet.TextColor` / `SelectedTextColor`).
+- `Slider` with VGUI track, nob and ticks (`SliderTrackColor`, `Slider.NobColor`, `SliderTickColor`).
+- `HyperlinkButton` as VGUI URL label, VGUI `ToolTip`, new `StatusBar` control.
+- `VguiMessageBox.ShowAsync`: VGUI replacement for `MessageBox.Show` (OK / OK-Cancel / Yes-No /
+  Yes-No-Cancel, localizable button captions).
+- Disabled text drawn inset (`DisabledFgColor1` over a 1px `DisabledFgColor2` shadow) on labels,
+  buttons, check boxes and radio buttons.
+- Lists and trees use `ListPanel.SelectedOutOfFocusBgColor` (`SelectionBG2`) for the selection when
+  they don't have keyboard focus.
+- `VguiWindow` shows the window's `Icon` in the title bar when `TitleIcon` isn't set.
+- `Bevel` gets a `Tab` kind (raised without a bottom edge).
+
 ## 0.1.0
 
 First preview.

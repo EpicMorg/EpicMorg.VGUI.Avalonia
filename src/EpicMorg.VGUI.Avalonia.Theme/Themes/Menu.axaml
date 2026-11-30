@@ -1,0 +1,226 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="using:Avalonia.Controls.Converters"
+                    xmlns:sys="using:System"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- VGUI Menu: raised popup (MenuBorder = RaisedBorder) in Menu.BgColor, items in Menu.FgColor,
+       the armed (hovered / keyboard) item in Menu.ArmedBgColor / Menu.ArmedFgColor,
+       separators in Menu.DividerColor, text inset Menu.TextInset (6). -->
+  <conv:PlatformKeyGestureConverter x:Key="VguiKeyGestureConverter" />
+
+  <ControlTheme x:Key="VguiTopLevelMenuItem" TargetType="MenuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiMenuText}" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="root" Background="{TemplateBinding Background}">
+          <Panel>
+            <ContentPresenter Name="PART_HeaderPresenter"
+                              Margin="{TemplateBinding Padding}"
+                              Foreground="{TemplateBinding Foreground}"
+                              Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}">
+              <ContentPresenter.DataTemplates>
+                <DataTemplate DataType="sys:String">
+                  <AccessText Text="{Binding}" />
+                </DataTemplate>
+              </ContentPresenter.DataTemplates>
+            </ContentPresenter>
+            <Popup Name="PART_Popup"
+                   IsLightDismissEnabled="True"
+                   IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                   Placement="BottomEdgeAlignedLeft"
+                   OverlayInputPassThroughElement="{Binding $parent[Menu]}">
+              <vgui:Bevel Kind="Raised" Padding="1" Background="{DynamicResource VguiMenuBackground}">
+                <ScrollViewer>
+                  <ItemsPresenter Name="PART_ItemsPresenter"
+                                  Grid.IsSharedSizeScope="True"
+                                  ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </ScrollViewer>
+              </vgui:Bevel>
+            </Popup>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource VguiMenuArmedBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource VguiMenuArmedText}" />
+    </Style>
+    <Style Selector="^:open">
+      <Setter Property="Background" Value="{DynamicResource VguiMenuArmedBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource VguiMenuArmedText}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Menu}" TargetType="Menu">
+    <Setter Property="ItemContainerTheme" Value="{StaticResource VguiTopLevelMenuItem}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+          <ItemsPresenter Name="PART_ItemsPresenter"
+                          ItemsPanel="{TemplateBinding ItemsPanel}"
+                          KeyboardNavigation.TabNavigation="Continue" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiMenuText}" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="root" Background="{TemplateBinding Background}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" SharedSizeGroup="VguiMenuItemIcon" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="VguiMenuItemIGT" />
+              <ColumnDefinition Width="16" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Name="PART_ToggleIconPresenter"
+                            Width="16" Height="16" Margin="4,0,0,0"
+                            IsVisible="False" />
+            <ContentControl Name="PART_IconPresenter"
+                            Width="16" Height="16" Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Icon}"
+                            IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <ContentPresenter Name="PART_HeaderPresenter"
+                              Grid.Column="1"
+                              Margin="{TemplateBinding Padding}"
+                              VerticalAlignment="Center"
+                              Foreground="{TemplateBinding Foreground}"
+                              Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}">
+              <ContentPresenter.DataTemplates>
+                <DataTemplate DataType="sys:String">
+                  <AccessText Text="{Binding}" />
+                </DataTemplate>
+              </ContentPresenter.DataTemplates>
+            </ContentPresenter>
+            <TextBlock Name="PART_InputGestureText"
+                       Grid.Column="2"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       Foreground="{TemplateBinding Foreground}"
+                       Text="{TemplateBinding InputGesture, Converter={StaticResource VguiKeyGestureConverter}}" />
+            <Path Name="rightArrow"
+                  Grid.Column="3"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Data="M 0,0 L 4,4 L 0,8 Z"
+                  Fill="{TemplateBinding Foreground}" />
+            <Popup Name="PART_Popup"
+                   IsLightDismissEnabled="False"
+                   IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                   Placement="RightEdgeAlignedTop">
+              <vgui:Bevel Kind="Raised" Padding="1" Background="{DynamicResource VguiMenuBackground}">
+                <ScrollViewer>
+                  <ItemsPresenter Name="PART_ItemsPresenter"
+                                  Grid.IsSharedSizeScope="True"
+                                  ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </ScrollViewer>
+              </vgui:Bevel>
+            </Popup>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:separator">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Separator />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource VguiMenuArmedBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource VguiMenuArmedText}" />
+    </Style>
+    <Style Selector="^:empty /template/ Path#rightArrow">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+    <Style Selector="^:toggle /template/ ContentControl#PART_ToggleIconPresenter">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:radio /template/ ContentControl#PART_ToggleIconPresenter">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:checked:toggle /template/ ContentControl#PART_ToggleIconPresenter">
+      <Setter Property="Content">
+        <Template>
+          <Path HorizontalAlignment="Center" VerticalAlignment="Center"
+                Data="M 0,2 L 2,4 L 6,0 L 6,2 L 2,6 L 0,4 Z"
+                Fill="{Binding $parent[MenuItem].Foreground}" />
+        </Template>
+      </Setter>
+    </Style>
+    <Style Selector="^:checked:radio /template/ ContentControl#PART_ToggleIconPresenter">
+      <Setter Property="Content">
+        <Template>
+          <Ellipse Width="5" Height="5" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Fill="{Binding $parent[MenuItem].Foreground}" />
+        </Template>
+      </Setter>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ContextMenu}" TargetType="ContextMenu">
+    <Setter Property="Background" Value="{DynamicResource VguiMenuBackground}" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Padding" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Kind="Raised" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+          <ScrollViewer>
+            <ItemsPresenter Name="PART_ItemsPresenter"
+                            Grid.IsSharedSizeScope="True"
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            KeyboardNavigation.TabNavigation="Continue" />
+          </ScrollViewer>
+        </vgui:Bevel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type MenuFlyoutPresenter}" TargetType="MenuFlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource VguiMenuBackground}" />
+    <Setter Property="Padding" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Kind="Raised" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+          <ScrollViewer>
+            <ItemsPresenter Name="PART_ItemsPresenter"
+                            Grid.IsSharedSizeScope="True"
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            KeyboardNavigation.TabNavigation="Continue" />
+          </ScrollViewer>
+        </vgui:Bevel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Separator}" TargetType="Separator">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource VguiMenuDivider}" />
+    <Setter Property="Margin" Value="2,3" />
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

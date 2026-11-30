@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- VGUI PropertySheet: raised page (PropertySheetBorder), raised tabs (TabBorder); the active tab
+       (TabActiveBorder: no bottom edge) is taller and overlaps the page's top edge so they join.
+       Tab captions in PropertySheet.TextColor, the active one in PropertySheet.SelectedTextColor. -->
+  <ControlTheme x:Key="{x:Type TabControl}" TargetType="TabControl">
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel>
+          <ItemsPresenter Name="PART_ItemsPresenter"
+                          DockPanel.Dock="Top"
+                          Margin="2,0,0,0"
+                          ZIndex="1"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+          <vgui:Bevel Kind="Raised" Background="{TemplateBinding Background}">
+            <ContentPresenter Name="PART_SelectedContentHost"
+                              Margin="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </vgui:Bevel>
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TabItem}" TargetType="TabItem">
+    <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiTabText}" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="Margin" Value="0,2,1,0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Name="PART_Tab" Kind="Tab" Background="{TemplateBinding Background}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            Foreground="{TemplateBinding Foreground}"
+                            Content="{TemplateBinding Header}"
+                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                            RecognizesAccessKey="True"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </vgui:Bevel>
+      </ControlTemplate>
+    </Setter>
+    <!-- Active tab: 2px taller and 1px over the page edge, so the page's top line is hidden under it. -->
+    <Style Selector="^:selected">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTabSelectedText}" />
+      <Setter Property="Margin" Value="0,0,1,-1" />
+      <Setter Property="Padding" Value="10,4,10,5" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextBright}" />
+    </Style>
+    <Style Selector="^:selected:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTabSelectedText}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

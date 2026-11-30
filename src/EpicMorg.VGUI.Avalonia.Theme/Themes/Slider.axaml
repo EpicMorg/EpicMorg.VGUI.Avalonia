@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- VGUI Slider: thin sunken track in SliderTrackColor, raised nob in Slider.NobColor,
+       ticks in SliderTickColor (set Slider.TickPlacement / TickFrequency to show them). -->
+  <ControlTheme x:Key="VguiSliderTrackButton" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="VguiSliderThumb" TargetType="Thumb">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Kind="Raised" Background="{DynamicResource VguiSliderNob}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+    <Style Selector="^:horizontal">
+      <Setter Property="MinWidth" Value="40" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DataValidationErrors>
+            <Grid Name="grid" RowDefinitions="Auto,Auto,Auto">
+              <TickBar Name="TopTickBar" Grid.Row="0" Height="4" Margin="0,0,0,2"
+                       Placement="Top" Orientation="Horizontal" IsVisible="False"
+                       Fill="{DynamicResource VguiSliderTick}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       TickFrequency="{TemplateBinding TickFrequency}"
+                       Ticks="{TemplateBinding Ticks}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                       ReservedSpace="{Binding #PART_Track.Thumb.Bounds}" />
+              <Panel Grid.Row="1" Height="16">
+                <vgui:Bevel Kind="Sunken" Height="4" Margin="4,0" VerticalAlignment="Center"
+                            Background="{DynamicResource VguiSliderTrack}" />
+                <Track Name="PART_Track"
+                       Orientation="Horizontal"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                  <Track.DecreaseButton>
+                    <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource VguiSliderTrackButton}" />
+                  </Track.DecreaseButton>
+                  <Track.IncreaseButton>
+                    <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource VguiSliderTrackButton}" />
+                  </Track.IncreaseButton>
+                  <Thumb Name="thumb" Width="8" Height="16" Theme="{StaticResource VguiSliderThumb}" />
+                </Track>
+              </Panel>
+              <TickBar Name="BottomTickBar" Grid.Row="2" Height="4" Margin="0,2,0,0"
+                       Placement="Bottom" Orientation="Horizontal" IsVisible="False"
+                       Fill="{DynamicResource VguiSliderTick}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       TickFrequency="{TemplateBinding TickFrequency}"
+                       Ticks="{TemplateBinding Ticks}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                       ReservedSpace="{Binding #PART_Track.Thumb.Bounds}" />
+            </Grid>
+          </DataValidationErrors>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:vertical">
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DataValidationErrors>
+            <Grid Name="grid" ColumnDefinitions="Auto,Auto,Auto">
+              <TickBar Name="TopTickBar" Grid.Column="0" Width="4" Margin="0,0,2,0"
+                       Placement="Left" Orientation="Vertical" IsVisible="False"
+                       Fill="{DynamicResource VguiSliderTick}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       TickFrequency="{TemplateBinding TickFrequency}"
+                       Ticks="{TemplateBinding Ticks}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                       ReservedSpace="{Binding #PART_Track.Thumb.Bounds}" />
+              <Panel Grid.Column="1" Width="16">
+                <vgui:Bevel Kind="Sunken" Width="4" Margin="0,4" HorizontalAlignment="Center"
+                            Background="{DynamicResource VguiSliderTrack}" />
+                <Track Name="PART_Track"
+                       Orientation="Vertical"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                  <Track.DecreaseButton>
+                    <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource VguiSliderTrackButton}" />
+                  </Track.DecreaseButton>
+                  <Track.IncreaseButton>
+                    <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource VguiSliderTrackButton}" />
+                  </Track.IncreaseButton>
+                  <Thumb Name="thumb" Width="16" Height="8" Theme="{StaticResource VguiSliderThumb}" />
+                </Track>
+              </Panel>
+              <TickBar Name="BottomTickBar" Grid.Column="2" Width="4" Margin="2,0,0,0"
+                       Placement="Right" Orientation="Vertical" IsVisible="False"
+                       Fill="{DynamicResource VguiSliderTick}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       TickFrequency="{TemplateBinding TickFrequency}"
+                       Ticks="{TemplateBinding Ticks}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                       ReservedSpace="{Binding #PART_Track.Thumb.Bounds}" />
+            </Grid>
+          </DataValidationErrors>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^ /template/ Track#PART_Track">
+      <Setter Property="Minimum" Value="{TemplateBinding Minimum}" />
+      <Setter Property="Maximum" Value="{TemplateBinding Maximum}" />
+      <Setter Property="Value" Value="{TemplateBinding Value, Mode=TwoWay}" />
+    </Style>
+    <Style Selector="^[TickPlacement=TopLeft] /template/ TickBar#TopTickBar">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[TickPlacement=BottomRight] /template/ TickBar#BottomTickBar">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[TickPlacement=Outside] /template/ TickBar#TopTickBar">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[TickPlacement=Outside] /template/ TickBar#BottomTickBar">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled /template/ Thumb#thumb">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

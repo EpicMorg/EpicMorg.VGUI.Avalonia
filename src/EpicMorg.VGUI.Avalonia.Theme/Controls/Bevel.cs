@@ -17,6 +17,8 @@ public enum BevelKind
     Etched,
     /// <summary>Single dark line on all sides.</summary>
     Flat,
+    /// <summary>Raised without a bottom edge (property sheet tabs, which join the page below).</summary>
+    Tab,
 }
 
 /// <summary>
@@ -67,12 +69,13 @@ public class Bevel : Decorator
         set => SetValue(DarkBrushProperty, value);
     }
 
-    private Thickness Inset => Padding + new Thickness(Kind switch
+    private Thickness Inset => Padding + Kind switch
     {
-        BevelKind.None => 0,
-        BevelKind.Etched => 2,
-        _ => 1,
-    });
+        BevelKind.None => new Thickness(0),
+        BevelKind.Etched => new Thickness(2),
+        BevelKind.Tab => new Thickness(1, 1, 1, 0),
+        _ => new Thickness(1),
+    };
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -108,6 +111,15 @@ public class Bevel : Decorator
                 break;
             case BevelKind.Flat:
                 DrawFrame(context, rect, dark, dark);
+                break;
+            case BevelKind.Tab:
+                if (bright is not null)
+                {
+                    context.FillRectangle(bright, new Rect(0, 0, rect.Width, 1));
+                    context.FillRectangle(bright, new Rect(0, 0, 1, rect.Height));
+                }
+                if (dark is not null)
+                    context.FillRectangle(dark, new Rect(rect.Width - 1, 0, 1, rect.Height));
                 break;
             case BevelKind.Etched:
                 DrawFrame(context, new Rect(0, 0, rect.Width - 1, rect.Height - 1), dark, dark);

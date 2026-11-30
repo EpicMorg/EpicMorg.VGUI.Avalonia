@@ -95,6 +95,9 @@
       <Setter Property="Background" Value="{DynamicResource VguiSelection}" />
       <Setter Property="Foreground" Value="{DynamicResource VguiSelectionText}" />
     </Style>
+    <Style Selector="^:selected:not(:focus-within) /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Background" Value="{DynamicResource VguiSelectionInactive}" />
+    </Style>
     <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
       <Setter Property="IsVisible" Value="False" />
     </Style>

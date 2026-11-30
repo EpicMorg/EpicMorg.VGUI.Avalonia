@@ -53,6 +53,10 @@
       <Setter Property="Background" Value="{DynamicResource VguiSelection}" />
       <Setter Property="Foreground" Value="{DynamicResource VguiSelectionText}" />
     </Style>
+    <!-- Out of focus: ListPanel.SelectedOutOfFocusBgColor (SelectionBG2). -->
+    <Style Selector="^:selected:not(:focus-within)">
+      <Setter Property="Background" Value="{DynamicResource VguiSelectionInactive}" />
+    </Style>
     <Style Selector="^:disabled">
       <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
     </Style>

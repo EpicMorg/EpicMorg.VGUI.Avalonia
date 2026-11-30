@@ -10,7 +10,10 @@
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
   </ItemGroup>
-  <!-- Local test schemes (git-ignored, may be absent). -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+  <!-- Extra .res schemes to try in the picker: drop them into samples/schemes (optional). -->
   <ItemGroup>
     <None Include="..\..\samples\schemes\*.res" Link="Schemes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

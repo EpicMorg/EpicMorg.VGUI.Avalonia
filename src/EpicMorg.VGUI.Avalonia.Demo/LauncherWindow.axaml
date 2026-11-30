@@ -5,21 +5,17 @@
                  xmlns:local="using:EpicMorg.VGUI.Avalonia.Demo"
                  x:Class="EpicMorg.VGUI.Avalonia.Demo.LauncherWindow"
                  Width="420" Height="580"
+                 Icon="/Assets/icon.png"
                  Title="Universal Valve Toolbox 2.0.0">
     <DockPanel>
-        <vgui:Bevel DockPanel.Dock="Bottom" Kind="Sunken" Padding="4,2" Margin="0,6,0,0">
+        <vgui:StatusBar DockPanel.Dock="Bottom" Margin="0,6,0,0">
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <StackPanel.Styles>
-                    <Style Selector="TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource VguiTextDim}" />
-                    </Style>
-                </StackPanel.Styles>
                 <TextBlock Text="Steam: online" />
                 <TextBlock Text="Login: STAM" />
                 <TextBlock Text="Engines: 59" />
                 <TextBlock Text="Addons: 25" />
             </StackPanel>
-        </vgui:Bevel>
+        </vgui:StatusBar>
 
         <ComboBox DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,6,0,0" SelectedIndex="0">
             <ComboBoxItem Content="hl2 (default project)" />

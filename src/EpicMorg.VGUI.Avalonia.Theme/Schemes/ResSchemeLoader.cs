@@ -81,6 +81,40 @@ public static class ResSchemeLoader
         Brush("VguiCheckBorderBright", "#889180", "CheckButton.Border2", "CheckButtonBorder2", "Border.Bright", "BorderBright");
         Brush("VguiCheckMark", "#C4B550", "CheckButton.Check", "CheckButtonCheck", "BrightControlText");
 
+        // Disabled text: DisabledFgColor1 with a 1px DisabledFgColor2 shadow ("inset" look).
+        dict["VguiDisabledEmboss"] = new DropShadowEffect
+        {
+            OffsetX = 1,
+            OffsetY = 1,
+            BlurRadius = 0,
+            Opacity = 1,
+            Color = Pick("#282E22", "Label.DisabledFgColor2", "DisabledFgColor2", "DisabledText2"),
+        };
+
+        // List / tree selection while the list does not have keyboard focus.
+        Brush("VguiSelectionInactive", "#282E22", "ListPanel.SelectedOutOfFocusBgColor", "SelectionBG2");
+
+        // Menus (Menu.* in VGUI2, nested Menu { } in old Steam skins: both flatten to Menu.*).
+        Brush("VguiMenuText", "#A0AA95", "Menu.FgColor", "DimBaseText");
+        Brush("VguiMenuBackground", "#4C5844", "Menu.BgColor", "ControlBG");
+        Brush("VguiMenuArmedText", "#FFFFFF", "Menu.ArmedFgColor", "BrightBaseText");
+        Brush("VguiMenuArmedBackground", "#958831", "Menu.ArmedBgColor", "SelectionBG");
+        Brush("VguiMenuDivider", "#282E22", "Menu.DividerColor", "BorderDark");
+
+        // Property sheet (tab control).
+        Brush("VguiTabText", "#D8DED3", "PropertySheet.TextColor", "ControlText");
+        Brush("VguiTabSelectedText", "#C4B550", "PropertySheet.SelectedTextColor", "BrightControlText");
+
+        // Slider.
+        Brush("VguiSliderTrack", "#1F1F1F", "SliderTrackColor", "Slider.TrackColor");
+        Brush("VguiSliderNob", "#5A6A50", "Slider.NobColor", "Slider.SliderBgColor", "ControlDarkBG");
+        Brush("VguiSliderTick", "#7F8C7F", "SliderTickColor");
+
+        // Links and tooltips.
+        Brush("VguiLink", "#C4B550", "URLLabel.TextColor", "URLTextColor", "BrightControlText");
+        Brush("VguiTooltipText", "#D8DED3", "Tooltip.TextColor", "BaseText");
+        Brush("VguiTooltipBackground", "#4C5844", "Tooltip.BgColor", "ControlBG");
+
         dict["VguiScrollBarThickness"] =
             double.TryParse(settings.GetValueOrDefault("ScrollBar.Wide"), NumberStyles.Float, CultureInfo.InvariantCulture, out var wide)
                 ? wide

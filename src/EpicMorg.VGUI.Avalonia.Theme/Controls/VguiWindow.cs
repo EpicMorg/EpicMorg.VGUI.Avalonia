@@ -94,6 +94,32 @@ public class VguiWindow : Window
         }
     }
 
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        // Without an explicit TitleIcon, show the window's own (taskbar) icon in the title bar.
+        if (change.Property == IconProperty && !IsSet(TitleIconProperty))
+            SetCurrentValue(TitleIconProperty, ToImage(Icon));
+    }
+
+    private static IImage? ToImage(WindowIcon? icon)
+    {
+        if (icon is null)
+            return null;
+        try
+        {
+            using var stream = new MemoryStream();
+            icon.Save(stream);
+            stream.Position = 0;
+            return new global::Avalonia.Media.Imaging.Bitmap(stream);
+        }
+        catch (Exception)
+        {
+            return null; // icon format the decoder can't read: leave the title bar without an icon
+        }
+    }
+
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);

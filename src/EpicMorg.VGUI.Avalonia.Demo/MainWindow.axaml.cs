@@ -1,8 +1,10 @@
 using Avalonia.Controls;
+using Avalonia.Platform.Storage;
+using EpicMorg.VGUI.Avalonia.Controls;
 
 namespace EpicMorg.VGUI.Avalonia.Demo;
 
-public partial class MainWindow : EpicMorg.VGUI.Avalonia.Controls.VguiWindow
+public partial class MainWindow : VguiWindow
 {
     public MainWindow()
     {
@@ -23,6 +25,24 @@ public partial class MainWindow : EpicMorg.VGUI.Avalonia.Controls.VguiWindow
                 theme.Scheme = builtIn;
             else
                 theme.SchemeFile = Path.Combine(dir, name);
+            StatusScheme.Text = $"Scheme: {name}";
+        };
+
+        MenuOpenScheme.Click += async (_, _) => await OpenSchemeFileAsync();
+        MenuExit.Click += (_, _) => Close();
+        MenuAbout.Click += async (_, _) => await VguiMessageBox.ShowAsync(this,
+            "EpicMorg.VGUI.Avalonia demo.\nValve VGUI-style theme for Avalonia.", "About");
+
+        ShowInfo.Click += async (_, _) =>
+        {
+            var result = await VguiMessageBox.ShowAsync(this, "The map has been compiled.", "Compile");
+            DialogResult.Text = $"Result: {result}";
+        };
+        ShowQuestion.Click += async (_, _) =>
+        {
+            var result = await VguiMessageBox.ShowAsync(this,
+                "Save changes to c1a0.vmf before closing?", "Hammer", VguiMessageBoxButtons.YesNoCancel);
+            DialogResult.Text = $"Result: {result}";
         };
 
         // "--scheme <name>" preselects a built-in scheme or a sample file (used for screenshots).
@@ -37,6 +57,38 @@ public partial class MainWindow : EpicMorg.VGUI.Avalonia.Controls.VguiWindow
         // "--launcher" opens the launcher mock on start (used for screenshots).
         if (args.Contains("--launcher"))
             Opened += (_, _) => new LauncherWindow().Show(this);
+
+        // Screenshot helpers: "--tab <index>", "--menu" (opens File), "--msgbox".
+        var t = Array.IndexOf(args, "--tab");
+        if (t >= 0 && t + 1 < args.Length && int.TryParse(args[t + 1], out var tab))
+            Tabs.SelectedIndex = tab;
+        if (args.Contains("--menu"))
+            Opened += (_, _) => FileMenu.Open();
+        if (args.Contains("--msgbox"))
+            Opened += async (_, _) => await VguiMessageBox.ShowAsync(this,
+                "Save changes to c1a0.vmf before closing?", "Hammer", VguiMessageBoxButtons.YesNoCancel);
+    }
+
+    private async Task OpenSchemeFileAsync()
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Open VGUI scheme",
+            AllowMultiple = false,
+            FileTypeFilter = [new FilePickerFileType("VGUI scheme") { Patterns = ["*.res"] }],
+        });
+        if (files is not [var file] || file.TryGetLocalPath() is not { } path || ActiveVguiTheme is not { } theme)
+            return;
+
+        try
+        {
+            theme.SchemeFile = path;
+            StatusScheme.Text = $"Scheme: {Path.GetFileName(path)}";
+        }
+        catch (Exception ex)
+        {
+            await VguiMessageBox.ShowAsync(this, $"Can't load the scheme:\n{ex.Message}", "Open scheme");
+        }
     }
 
     private static VguiTheme? ActiveVguiTheme =>

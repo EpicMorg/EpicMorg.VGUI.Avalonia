@@ -47,5 +47,9 @@
     <Style Selector="^:disabled">
       <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
     </Style>
+    <!-- Disabled text: inset look (DisabledFgColor1 over a 1px DisabledFgColor2 shadow). -->
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Effect" Value="{DynamicResource VguiDisabledEmboss}" />
+    </Style>
   </ControlTheme>
 </ResourceDictionary>
