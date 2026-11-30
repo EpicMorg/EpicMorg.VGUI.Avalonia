@@ -50,6 +50,8 @@ jobs:
           dotnet publish src/EpicMorg.VGUI.Avalonia.Demo/EpicMorg.VGUI.Avalonia.Demo.csproj -c Release \
             -r ${{ matrix.rid }} -p:PublishAot=true -p:Version="$version" \
             -p:DebugType=None -p:StripSymbols=true -o publish
+          # Native packages (SkiaSharp, HarfBuzzSharp) ship their own .pdb files (~100 MB): not needed to run.
+          find publish -name '*.pdb' -delete
           ls -la publish
       - name: Archive (zip)
         if: runner.os == 'Windows'
