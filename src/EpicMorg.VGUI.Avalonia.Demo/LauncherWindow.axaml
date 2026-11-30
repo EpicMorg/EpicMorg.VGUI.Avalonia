@@ -1,0 +1,49 @@
+<!-- Mock of the UniversalValveToolbox main window, built from theme controls. -->
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:local="using:EpicMorg.VGUI.Avalonia.Demo"
+                 x:Class="EpicMorg.VGUI.Avalonia.Demo.LauncherWindow"
+                 Width="420" Height="580"
+                 Title="Universal Valve Toolbox 2.0.0">
+    <DockPanel>
+        <vgui:Bevel DockPanel.Dock="Bottom" Kind="Sunken" Padding="4,2" Margin="0,6,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <StackPanel.Styles>
+                    <Style Selector="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource VguiTextDim}" />
+                    </Style>
+                </StackPanel.Styles>
+                <TextBlock Text="Steam: online" />
+                <TextBlock Text="Login: STAM" />
+                <TextBlock Text="Engines: 59" />
+                <TextBlock Text="Addons: 25" />
+            </StackPanel>
+        </vgui:Bevel>
+
+        <ComboBox DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,6,0,0" SelectedIndex="0">
+            <ComboBoxItem Content="hl2 (default project)" />
+            <ComboBoxItem Content="bst" />
+        </ComboBox>
+        <ComboBox DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectedIndex="0">
+            <ComboBoxItem Content="Snowdrop Escape: SDK" />
+            <ComboBoxItem Content="Source SDK Base 2013 Multiplayer" />
+            <ComboBoxItem Content="Half-Life 2" />
+        </ComboBox>
+
+        <vgui:SectionedListBox x:Name="Tools">
+            <vgui:SectionedListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:LaunchItem">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <!-- Placeholder icon: real app would bind an image here. -->
+                        <vgui:Bevel Kind="Raised" Width="24" Height="24" Background="{DynamicResource VguiBackground}">
+                            <TextBlock Text="{Binding Glyph}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource VguiAccent}" />
+                        </vgui:Bevel>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </vgui:SectionedListBox.ItemTemplate>
+        </vgui:SectionedListBox>
+    </DockPanel>
+</vgui:VguiWindow>

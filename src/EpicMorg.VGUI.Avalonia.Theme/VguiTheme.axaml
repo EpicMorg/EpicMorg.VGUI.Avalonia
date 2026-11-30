@@ -1,0 +1,43 @@
+<!--
+  Entry point. Control themes in Themes/ use only DynamicResource keys,
+  which the active scheme (Schemes/*.axaml) supplies; VguiTheme.Scheme swaps it.
+  Fluent stays underneath as a fallback for controls not restyled yet.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+        x:Class="EpicMorg.VGUI.Avalonia.VguiTheme">
+  <FluentTheme />
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Button.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/CheckBox.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/RadioButton.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/TextBox.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/ComboBox.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/ProgressBar.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/TreeView.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/ScrollBar.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/GroupBox.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/Label.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/ListBox.axaml" />
+        <ResourceInclude Source="avares://EpicMorg.VGUI.Avalonia.Theme/Themes/VguiWindow.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="FontFamily" Value="{DynamicResource VguiFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource VguiFontSize}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+  </Style>
+
+  <Style Selector="vgui|Bevel">
+    <Setter Property="BrightBrush" Value="{DynamicResource VguiBorderBright}" />
+    <Setter Property="DarkBrush" Value="{DynamicResource VguiBorderDark}" />
+  </Style>
+</Styles>

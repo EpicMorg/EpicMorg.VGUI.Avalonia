@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- No button box in GoldSrc: just a 9x5 arrow drawn inside the entry. -->
+  <ControlTheme x:Key="VguiComboBoxToggleTheme" TargetType="ToggleButton">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Width="18" Background="Transparent">
+          <Path Name="arrow"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Data="M 0,0 L 9,0 L 4.5,5 Z"
+                Fill="{DynamicResource VguiArrow}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Path#arrow">
+      <Setter Property="Fill" Value="{DynamicResource VguiArrowArmed}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
+    <Setter Property="Background" Value="{DynamicResource VguiBackgroundDark}" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource VguiTextDim}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="3,2" />
+    <Setter Property="MinHeight" Value="20" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <vgui:Bevel Name="PART_Bevel" Kind="Sunken" Background="{TemplateBinding Background}">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Name="PlaceholderTextBlock"
+                         Margin="{TemplateBinding Padding}"
+                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                         Foreground="{TemplateBinding PlaceholderForeground}"
+                         Text="{TemplateBinding PlaceholderText}">
+                <TextBlock.IsVisible>
+                  <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="SelectionBoxItem" RelativeSource="{RelativeSource TemplatedParent}" Converter="{x:Static ObjectConverters.IsNull}" />
+                    <Binding Path="!IsEditable" RelativeSource="{RelativeSource TemplatedParent}" />
+                  </MultiBinding>
+                </TextBlock.IsVisible>
+              </TextBlock>
+              <ContentControl Margin="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              IsVisible="{TemplateBinding IsEditable, Converter={x:Static BoolConverters.Not}}" />
+              <TextBox Name="PART_EditableTextBox"
+                       Classes="vgui-borderless"
+                       Padding="{TemplateBinding Padding}"
+                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                       Foreground="{TemplateBinding Foreground}"
+                       Background="Transparent"
+                       Text="{TemplateBinding Text, Mode=TwoWay}"
+                       PlaceholderText="{TemplateBinding PlaceholderText}"
+                       IsVisible="{TemplateBinding IsEditable}" />
+              <ToggleButton Name="toggle"
+                            Grid.Column="1"
+                            ClickMode="Press"
+                            Focusable="False"
+                            Theme="{StaticResource VguiComboBoxToggleTheme}"
+                            IsChecked="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" />
+              <Popup Name="PART_Popup"
+                     MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                     IsLightDismissEnabled="True"
+                     IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                     PlacementTarget="{TemplateBinding}"
+                     InheritsTransform="True">
+                <vgui:Bevel Kind="Flat" Background="{DynamicResource VguiBackgroundDark}">
+                  <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}"
+                                ScrollViewer.IsScrollChainingEnabled="False">
+                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                  </ScrollViewer>
+                </vgui:Bevel>
+              </Popup>
+            </Grid>
+          </vgui:Bevel>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+      <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    </Style>
+    <Style Selector="^[IsEditable=true]">
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Local" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="Padding" Value="3,1" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Padding="{TemplateBinding Padding}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                          Background="{TemplateBinding Background}"
+                          Foreground="{TemplateBinding Foreground}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource VguiSelection}" />
+      <Setter Property="Foreground" Value="{DynamicResource VguiSelectionText}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource VguiSelection}" />
+      <Setter Property="Foreground" Value="{DynamicResource VguiSelectionText}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>EpicMorg.VGUI.Avalonia</RootNamespace>
+    <PackageId>EpicMorg.VGUI.Avalonia</PackageId>
+    <Description>Valve VGUI-style theme for Avalonia: GoldSrc / Steam-era look for stock controls, a VGUI window frame, and a loader for VGUI scheme .res files.</Description>
+    <PackageTags>avalonia;theme;vgui;valve;goldsrc;source-engine;steam;half-life;retro</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Bundled community VGUI schemes, see THIRD-PARTY-NOTICES.md. -->
+    <AvaloniaResource Include="Schemes\Res\*.res" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

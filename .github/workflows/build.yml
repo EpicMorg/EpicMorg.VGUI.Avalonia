@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+    branches: [develop, master, 'feature/**']
+  pull_request:
+    branches: [develop, master]
+
+jobs:
+  build:
+    # The theme is cross-platform; building on Linux keeps it that way.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build EpicMorg.VGUI.Avalonia.slnx -c Release
+      - name: Pack check
+        run: dotnet pack src/EpicMorg.VGUI.Avalonia.Theme/EpicMorg.VGUI.Avalonia.Theme.csproj -c Release --no-build -o out

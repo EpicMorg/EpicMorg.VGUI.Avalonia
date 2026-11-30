@@ -1,0 +1,61 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Inset circle matching the check box: dark upper-left arc, bright lower-right arc,
+       CheckButton.BgColor fill, dot in CheckButton.Check. -->
+  <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="Padding" Value="6,0,0,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="{TemplateBinding Background}" ColumnDefinitions="Auto,*">
+          <Panel Width="13" Height="13" VerticalAlignment="Center">
+            <Ellipse Name="circleFill" Fill="{DynamicResource VguiCheckBackground}" />
+            <Path Stroke="{DynamicResource VguiCheckBorderDark}" StrokeThickness="1"
+                  Data="M 2.26,10.74 A 6,6 0 0 1 10.74,2.26" />
+            <Path Stroke="{DynamicResource VguiCheckBorderBright}" StrokeThickness="1"
+                  Data="M 10.74,2.26 A 6,6 0 0 1 2.26,10.74" />
+            <Ellipse Name="checkMark"
+                     Width="5" Height="5"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="{DynamicResource VguiCheckMark}" />
+          </Panel>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextBright}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Foreground" Value="{DynamicResource VguiAccent}" />
+    </Style>
+    <Style Selector="^ /template/ Ellipse#checkMark">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:checked /template/ Ellipse#checkMark">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Ellipse#circleFill">
+      <Setter Property="Fill" Value="{DynamicResource VguiBackground}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Ellipse#checkMark">
+      <Setter Property="Fill" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

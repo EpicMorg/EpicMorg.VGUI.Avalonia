@@ -1,0 +1,134 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+        x:Class="EpicMorg.VGUI.Avalonia.Demo.MainWindow"
+        Width="900" Height="590"
+        Title="VGUI Demo">
+    <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+        <Label Content="Scheme" />
+        <ComboBox x:Name="SchemePicker" Width="220" />
+        <Button x:Name="OpenLauncher" Content="UVT launcher mock..." />
+    </StackPanel>
+    <Grid ColumnDefinitions="300,10,*,10,*">
+
+        <!-- Recreates the "Start dedicated server" dialog from the reference. -->
+        <vgui:GroupBox Header="Start dedicated server">
+            <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" RowSpacing="6">
+                <Grid.Styles>
+                    <Style Selector="Label">
+                        <Setter Property="HorizontalAlignment" Value="Right" />
+                    </Style>
+                </Grid.Styles>
+                <Label Grid.Row="0" Content="Game" />
+                <ComboBox Grid.Row="0" Grid.Column="2" SelectedIndex="0" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="Half-Life" />
+                    <ComboBoxItem Content="Counter-Strike" />
+                </ComboBox>
+                <Label Grid.Row="1" Content="Server name" />
+                <TextBox Grid.Row="1" Grid.Column="2" Text="Half-Life dedicated server" />
+                <Label Grid.Row="2" Content="Map" />
+                <ComboBox Grid.Row="2" Grid.Column="2" SelectedIndex="0" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="boot_camp" />
+                    <ComboBoxItem Content="bounce" />
+                    <ComboBoxItem Content="crossfire" />
+                    <ComboBoxItem Content="datacore" />
+                    <ComboBoxItem Content="gasworks" />
+                    <ComboBoxItem Content="lambda_bunker" />
+                </ComboBox>
+                <Label Grid.Row="3" Content="Network" />
+                <ComboBox Grid.Row="3" Grid.Column="2" SelectedIndex="0" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="Internet" />
+                    <ComboBoxItem Content="LAN" />
+                </ComboBox>
+                <Label Grid.Row="4" Content="Max players" Classes="accent" />
+                <ComboBox Grid.Row="4" Grid.Column="2" SelectedIndex="0" Width="100" HorizontalAlignment="Left">
+                    <ComboBoxItem Content="24" />
+                    <ComboBoxItem Content="32" />
+                </ComboBox>
+                <Label Grid.Row="5" Content="UDP Port" />
+                <TextBox Grid.Row="5" Grid.Column="2" Text="27015" Width="100" HorizontalAlignment="Left" />
+                <Label Grid.Row="6" Content="RCON password" />
+                <TextBox Grid.Row="6" Grid.Column="2" Text="asdasdasd" />
+                <CheckBox Grid.Row="7" Grid.Column="2" IsChecked="True">
+                    <Label Content="Secure (Valve Anti-Cheat)" Classes="accent" />
+                </CheckBox>
+                <StackPanel Grid.Row="9" Grid.Column="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                    <Button Content="Start server" IsDefault="True" />
+                    <Button Content="Cancel" />
+                </StackPanel>
+            </Grid>
+        </vgui:GroupBox>
+
+        <StackPanel Grid.Column="2" Spacing="8">
+            <vgui:GroupBox Header="Check boxes / radio buttons">
+                <StackPanel Spacing="5">
+                    <CheckBox Content="Checked" IsChecked="True" />
+                    <CheckBox Content="Unchecked" />
+                    <CheckBox Content="Indeterminate" IsThreeState="True" IsChecked="{x:Null}" />
+                    <CheckBox Content="Disabled" IsEnabled="False" IsChecked="True" />
+                    <RadioButton GroupName="g" Content="Half-Life" IsChecked="True" />
+                    <RadioButton GroupName="g" Content="Counter-Strike" />
+                    <RadioButton GroupName="g" Content="Disabled" IsEnabled="False" />
+                </StackPanel>
+            </vgui:GroupBox>
+
+            <vgui:GroupBox Header="Text entry / buttons">
+                <StackPanel Spacing="6">
+                    <TextBox PlaceholderText="Placeholder text" />
+                    <TextBox Text="Disabled" IsEnabled="False" />
+                    <ComboBox IsEditable="True" Text="Editable combo" HorizontalAlignment="Stretch">
+                        <ComboBoxItem Content="Editable combo" />
+                        <ComboBoxItem Content="Other" />
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Content="OK" />
+                        <Button Content="Disabled" IsEnabled="False" />
+                    </StackPanel>
+                </StackPanel>
+            </vgui:GroupBox>
+
+            <vgui:GroupBox Header="Progress">
+                <StackPanel Spacing="6">
+                    <ProgressBar Value="35" Height="20" />
+                    <ProgressBar Value="80" ShowProgressText="True" Height="20" />
+                    <ProgressBar IsIndeterminate="True" Height="20" />
+                </StackPanel>
+            </vgui:GroupBox>
+        </StackPanel>
+
+        <vgui:GroupBox Grid.Column="4" Header="Tree view">
+            <TreeView>
+                <TreeViewItem Header="valve" IsExpanded="True">
+                    <TreeViewItem Header="maps" IsExpanded="True">
+                        <TreeViewItem Header="c0a0.bsp" />
+                        <TreeViewItem Header="c1a0.bsp" IsSelected="True" />
+                        <TreeViewItem Header="c1a0d.bsp" />
+                        <TreeViewItem Header="c1a1.bsp" />
+                        <TreeViewItem Header="c1a2.bsp" />
+                        <TreeViewItem Header="c1a3.bsp" />
+                        <TreeViewItem Header="c1a4.bsp" />
+                        <TreeViewItem Header="c2a1.bsp" />
+                        <TreeViewItem Header="c2a2.bsp" />
+                        <TreeViewItem Header="c2a3.bsp" />
+                    </TreeViewItem>
+                    <TreeViewItem Header="models">
+                        <TreeViewItem Header="scientist.mdl" />
+                        <TreeViewItem Header="barney.mdl" />
+                    </TreeViewItem>
+                    <TreeViewItem Header="sound" />
+                    <TreeViewItem Header="sprites" />
+                </TreeViewItem>
+                <TreeViewItem Header="cstrike" IsExpanded="True">
+                    <TreeViewItem Header="maps" />
+                    <TreeViewItem Header="models" />
+                    <TreeViewItem Header="sound" />
+                </TreeViewItem>
+                <TreeViewItem Header="gearbox" />
+                <TreeViewItem Header="bshift" />
+                <TreeViewItem Header="cstrike_downloads_with_a_very_long_folder_name" />
+            </TreeView>
+        </vgui:GroupBox>
+    </Grid>
+    </DockPanel>
+</vgui:VguiWindow>

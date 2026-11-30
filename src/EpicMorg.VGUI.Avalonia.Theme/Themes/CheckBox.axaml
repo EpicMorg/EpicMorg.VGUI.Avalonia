@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- VGUI CheckButton: inset box (CheckButton.Border1/Border2, CheckButton.BgColor)
+       with the check in CheckButton.Check. -->
+  <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="Padding" Value="6,0,0,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="{TemplateBinding Background}" ColumnDefinitions="Auto,*">
+          <vgui:Bevel Name="PART_Box"
+                      Kind="Sunken"
+                      Width="13" Height="13"
+                      VerticalAlignment="Center"
+                      Background="{DynamicResource VguiCheckBackground}"
+                      DarkBrush="{DynamicResource VguiCheckBorderDark}"
+                      BrightBrush="{DynamicResource VguiCheckBorderBright}">
+            <Panel>
+              <Path Name="checkMark"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Data="M 0,2 L 2,4 L 6,0 L 6,2 L 2,6 L 0,4 Z"
+                    Fill="{DynamicResource VguiCheckMark}" />
+              <Rectangle Name="indeterminateMark"
+                         Width="5" Height="5"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Fill="{DynamicResource VguiCheckMark}" />
+            </Panel>
+          </vgui:Bevel>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextBright}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Foreground" Value="{DynamicResource VguiAccent}" />
+    </Style>
+    <Style Selector="^ /template/ Path#checkMark">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^ /template/ Rectangle#indeterminateMark">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:checked /template/ Path#checkMark">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:indeterminate /template/ Rectangle#indeterminateMark">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+    <Style Selector="^:disabled /template/ vgui|Bevel#PART_Box">
+      <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Path#checkMark">
+      <Setter Property="Fill" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Rectangle#indeterminateMark">
+      <Setter Property="Fill" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

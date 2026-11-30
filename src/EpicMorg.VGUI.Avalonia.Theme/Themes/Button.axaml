@@ -1,0 +1,51 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+  <!-- Raised bevel; sunken with content nudged 1px when pressed.
+       Default / keyboard-focused buttons get an extra black outline. -->
+  <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource VguiBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource VguiText}" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="MinWidth" Value="64" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_FocusBorder"
+                BorderBrush="{DynamicResource VguiFocusBorder}"
+                BorderThickness="0">
+          <vgui:Bevel Name="PART_Bevel" Kind="Raised" Background="{TemplateBinding Background}">
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              Foreground="{TemplateBinding Foreground}"
+                              RecognizesAccessKey="True"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </vgui:Bevel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextBright}" />
+    </Style>
+    <Style Selector="^:pressed /template/ vgui|Bevel#PART_Bevel">
+      <Setter Property="Kind" Value="Sunken" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="RenderTransform" Value="translate(1px, 1px)" />
+    </Style>
+    <Style Selector="^[IsDefault=True] /template/ Border#PART_FocusBorder">
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusBorder">
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextDisabled}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

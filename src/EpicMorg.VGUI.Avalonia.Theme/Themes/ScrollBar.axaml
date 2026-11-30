@@ -1,0 +1,125 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls">
+
+  <!-- Arrow buttons and thumb are raised bevels; the track is the dark background. -->
+  <ControlTheme x:Key="VguiScrollBarArrowTheme" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Width" Value="{DynamicResource VguiScrollBarThickness}" />
+    <Setter Property="Height" Value="{DynamicResource VguiScrollBarThickness}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Name="PART_Bevel" Kind="Raised" Background="{DynamicResource VguiBackground}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}" />
+        </vgui:Bevel>
+      </ControlTemplate>
+    </Setter>
+    <!-- Arrow paths bind Fill to this Foreground: ControlThemes can't target descendants. -->
+    <Setter Property="Foreground" Value="{DynamicResource VguiArrow}" />
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource VguiTextBright}" />
+    </Style>
+    <Style Selector="^:pressed /template/ vgui|Bevel#PART_Bevel">
+      <Setter Property="Kind" Value="Sunken" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="RenderTransform" Value="translate(1px, 1px)" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="VguiScrollBarPageTheme" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="VguiScrollBarThumbTheme" TargetType="Thumb">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <vgui:Bevel Kind="Raised" Background="{DynamicResource VguiBackground}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+    <Setter Property="Cursor" Value="Arrow" />
+    <Setter Property="Background" Value="{DynamicResource VguiScrollTrack}" />
+
+    <Style Selector="^:horizontal">
+      <Setter Property="Height" Value="{DynamicResource VguiScrollBarThickness}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <RepeatButton Name="PART_LineUpButton" Theme="{StaticResource VguiScrollBarArrowTheme}">
+                <Path Data="M 4,0 L 4,7 L 0,3.5 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+              </RepeatButton>
+              <Track Grid.Column="1"
+                     Maximum="{TemplateBinding Maximum}"
+                     Minimum="{TemplateBinding Minimum}"
+                     Orientation="{TemplateBinding Orientation}"
+                     ViewportSize="{TemplateBinding ViewportSize}"
+                     DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                     Value="{TemplateBinding Value, Mode=TwoWay}">
+                <Track.DecreaseButton>
+                  <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource VguiScrollBarPageTheme}" />
+                </Track.DecreaseButton>
+                <Track.IncreaseButton>
+                  <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource VguiScrollBarPageTheme}" />
+                </Track.IncreaseButton>
+                <Thumb Name="thumb"
+                       MinWidth="{DynamicResource VguiScrollBarThickness}"
+                       Theme="{StaticResource VguiScrollBarThumbTheme}" />
+              </Track>
+              <RepeatButton Name="PART_LineDownButton" Grid.Column="2" Theme="{StaticResource VguiScrollBarArrowTheme}">
+                <Path Data="M 0,0 L 4,3.5 L 0,7 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+              </RepeatButton>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:vertical">
+      <Setter Property="Width" Value="{DynamicResource VguiScrollBarThickness}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}">
+            <Grid RowDefinitions="Auto,*,Auto">
+              <RepeatButton Name="PART_LineUpButton" Theme="{StaticResource VguiScrollBarArrowTheme}">
+                <Path Data="M 0,4 L 7,4 L 3.5,0 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+              </RepeatButton>
+              <Track Grid.Row="1"
+                     IsDirectionReversed="True"
+                     Maximum="{TemplateBinding Maximum}"
+                     Minimum="{TemplateBinding Minimum}"
+                     Orientation="{TemplateBinding Orientation}"
+                     ViewportSize="{TemplateBinding ViewportSize}"
+                     DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                     Value="{TemplateBinding Value, Mode=TwoWay}">
+                <Track.DecreaseButton>
+                  <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource VguiScrollBarPageTheme}" />
+                </Track.DecreaseButton>
+                <Track.IncreaseButton>
+                  <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource VguiScrollBarPageTheme}" />
+                </Track.IncreaseButton>
+                <Thumb Name="thumb"
+                       MinHeight="{DynamicResource VguiScrollBarThickness}"
+                       Theme="{StaticResource VguiScrollBarThumbTheme}" />
+              </Track>
+              <RepeatButton Name="PART_LineDownButton" Grid.Row="2" Theme="{StaticResource VguiScrollBarArrowTheme}">
+                <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+              </RepeatButton>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

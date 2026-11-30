@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EpicMorg.VGUI.Avalonia.Demo/EpicMorg.VGUI.Avalonia.Demo.csproj" />
+    <Project Path="src/EpicMorg.VGUI.Avalonia.Theme/EpicMorg.VGUI.Avalonia.Theme.csproj" />
+  </Folder>
+</Solution>
