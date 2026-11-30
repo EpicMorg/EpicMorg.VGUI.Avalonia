@@ -73,6 +73,10 @@ theme.LoadResScheme(resText);
 dotnet run --project src/EpicMorg.VGUI.Avalonia.Demo
 ```
 
+Ready-to-run NativeAOT builds of the demo (Windows x64 / x86 / ARM64, Linux x64 / ARM64,
+macOS x64 / ARM64) are attached to each [release](https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia/releases).
+The macOS builds are not signed, so Gatekeeper asks for confirmation on first start.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Bundled scheme files come from the community, see

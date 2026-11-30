@@ -1,0 +1,75 @@
+name: demo
+
+# NativeAOT builds of the demo app for every platform we can produce. NativeAOT can't cross-compile
+# between operating systems, so each target runs on a matching runner.
+# - Called by release.yml for a tag: archives are attached to that GitHub release.
+# - Run manually (Actions > demo > Run workflow) to try the builds: archives are kept as workflow
+#   artifacts, and attached to a release only if a tag is given.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the archives to (empty: workflow artifacts only)"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  native:
+    name: native (${{ matrix.rid }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest }
+          - { rid: win-x86, os: windows-latest }
+          - { rid: win-arm64, os: windows-11-arm }
+          - { rid: linux-x64, os: ubuntu-latest }
+          - { rid: linux-arm64, os: ubuntu-24.04-arm }
+          - { rid: osx-x64, os: macos-15-intel }
+          - { rid: osx-arm64, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    env:
+      ARCHIVE_NAME: EpicMorg.VGUI.Avalonia.Demo-${{ matrix.rid }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish (NativeAOT)
+        shell: bash
+        run: |
+          version="${{ inputs.tag }}"; version="${version#v}"; version="${version:-0.0.0-dev}"
+          dotnet publish src/EpicMorg.VGUI.Avalonia.Demo/EpicMorg.VGUI.Avalonia.Demo.csproj -c Release \
+            -r ${{ matrix.rid }} -p:PublishAot=true -p:Version="$version" \
+            -p:DebugType=None -p:StripSymbols=true -o publish
+          ls -la publish
+      - name: Archive (zip)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath "$env:ARCHIVE_NAME.zip"
+          "ARCHIVE=$env:ARCHIVE_NAME.zip" >> $env:GITHUB_ENV
+      - name: Archive (tar.gz, keeps the executable bit)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          tar -czf "$ARCHIVE_NAME.tar.gz" -C publish .
+          echo "ARCHIVE=$ARCHIVE_NAME.tar.gz" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ env.ARCHIVE_NAME }}
+          path: ${{ env.ARCHIVE }}
+      - name: Attach to release
+        if: inputs.tag != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" "$ARCHIVE" --clobber --repo "${{ github.repository }}"

@@ -71,6 +71,10 @@ theme.LoadResScheme(resText);
 dotnet run --project src/EpicMorg.VGUI.Avalonia.Demo
 ```
 
+Готовые NativeAOT-сборки демо (Windows x64 / x86 / ARM64, Linux x64 / ARM64, macOS x64 / ARM64)
+прикладываются к каждому [релизу](https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia/releases).
+Сборки для macOS не подписаны, поэтому при первом запуске Gatekeeper попросит подтверждение.
+
 ## Лицензия
 
 MIT, см. [LICENSE](LICENSE). Схемы в комплекте — от сообщества, см.

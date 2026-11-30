@@ -4,6 +4,7 @@ name: release
 # (tags with a "-" suffix are marked as pre-release).
 # Publishing uses NuGet Trusted Publishing (policy created by the nuget.org user stam, owned by EpicMorgDev, for this
 # repository and release.yml): the job gets a short-lived API key through GitHub OIDC, no stored secret.
+# Afterwards demo.yml attaches NativeAOT builds of the demo app for every platform to the release.
 on:
   push:
     tags: ["v*"]
@@ -49,3 +50,13 @@ jobs:
         run: |
           $extra = @(); if ("${{ github.ref_name }}".Contains("-")) { $extra += "--prerelease" }
           gh release create "${{ github.ref_name }}" (Get-ChildItem out/*).FullName --title "EpicMorg.VGUI.Avalonia ${{ github.ref_name }}" --notes-file CHANGELOG.md @extra
+
+  # NativeAOT demo builds for all platforms, attached to the release created above.
+  # Runs after the package is published, so a failing platform never blocks the NuGet release.
+  demo:
+    needs: release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/demo.yml
+    with:
+      tag: ${{ github.ref_name }}
