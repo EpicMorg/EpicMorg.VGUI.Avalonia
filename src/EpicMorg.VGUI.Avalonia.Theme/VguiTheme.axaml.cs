@@ -1,6 +1,5 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
@@ -53,6 +52,46 @@ public class VguiTheme : Styles
     {
         AvaloniaXamlLoader.Load(this);
         ApplyBuiltInScheme();
+        ApplyLanguage();
+    }
+
+    /// <summary>Languages the theme's own strings (dialog buttons, edit menu) are translated to.</summary>
+    public static IReadOnlyCollection<string> SupportedLanguages => (IReadOnlyCollection<string>)VguiStrings.ByLanguage.Keys;
+
+    private IResourceProvider? _stringResources;
+    private string? _language;
+
+    /// <summary>
+    /// Language of the theme's own strings as a two-letter code ("en", "ru", "uk"); null follows
+    /// <see cref="System.Globalization.CultureInfo.CurrentUICulture"/>. Unsupported languages fall back
+    /// to English. Applications can override any string with a resource of the same key
+    /// (<c>VguiStringOk</c>, <c>VguiStringCut</c>, ...) in <c>Application.Resources</c>.
+    /// </summary>
+    public string? Language
+    {
+        get => _language;
+        set
+        {
+            _language = value;
+            ApplyLanguage();
+        }
+    }
+
+    private void ApplyLanguage()
+    {
+        var code = (_language ?? System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName).ToLowerInvariant();
+        if (!VguiStrings.ByLanguage.TryGetValue(code, out var table))
+            table = VguiStrings.ByLanguage["en"];
+
+        var strings = new ResourceDictionary();
+        foreach (var (key, text) in table)
+            strings[key] = text;
+
+        var merged = Resources.MergedDictionaries;
+        if (_stringResources is not null)
+            merged.Remove(_stringResources);
+        merged.Insert(0, strings);
+        _stringResources = strings;
     }
 
     /// <summary>Built-in scheme. Setting it replaces any loaded <see cref="SchemeFile"/>.</summary>

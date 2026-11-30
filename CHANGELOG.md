@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Menu, context menu and menu flyouts (Cut / Copy / Paste in text boxes) in VGUI style:
   `Menu.FgColor`, `Menu.ArmedBgColor`, `Menu.DividerColor`, raised popup.
@@ -15,6 +15,10 @@
   they don't have keyboard focus.
 - `VguiWindow` shows the window's `Icon` in the title bar when `TitleIcon` isn't set.
 - `Bevel` gets a `Tab` kind (raised without a bottom edge).
+- Translations of the theme's own strings (dialog buttons, text box edit menu): English, Russian,
+  Ukrainian. `VguiTheme.Language` picks one (default: `CurrentUICulture`); applications can override
+  any string by key (`VguiStringOk`, `VguiStringCut`, ...) in `Application.Resources`.
+- Trimming / NativeAOT compatible (`IsAotCompatible`); CI publishes the demo as NativeAOT on Linux.
 
 ## 0.1.0
 

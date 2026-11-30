@@ -58,6 +58,11 @@ public partial class MainWindow : VguiWindow
         if (args.Contains("--launcher"))
             Opened += (_, _) => new LauncherWindow().Show(this);
 
+        // "--lang <code>" forces the theme's string language (en / ru / uk).
+        var l = Array.IndexOf(args, "--lang");
+        if (l >= 0 && l + 1 < args.Length && ActiveVguiTheme is { } langTheme)
+            langTheme.Language = args[l + 1];
+
         // Screenshot helpers: "--tab <index>", "--menu" (opens File), "--msgbox".
         var t = Array.IndexOf(args, "--tab");
         if (t >= 0 && t + 1 < args.Length && int.TryParse(args[t + 1], out var tab))

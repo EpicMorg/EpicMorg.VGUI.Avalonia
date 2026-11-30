@@ -27,11 +27,20 @@ public enum VguiMessageBoxResult
 /// <summary>VGUI-styled replacement for <c>MessageBox.Show</c>: a small fixed-size <see cref="VguiWindow"/>.</summary>
 public static class VguiMessageBox
 {
-    /// <summary>Button captions; set these to localize.</summary>
-    public static string OkText { get; set; } = "OK";
-    public static string CancelText { get; set; } = "Cancel";
-    public static string YesText { get; set; } = "Yes";
-    public static string NoText { get; set; } = "No";
+    /// <summary>
+    /// Button captions. When null (default) they come from the theme's string resources
+    /// (<c>VguiStringOk</c>, <c>VguiStringCancel</c>, <c>VguiStringYes</c>, <c>VguiStringNo</c>), which follow
+    /// <see cref="VguiTheme.Language"/>; set them to force a caption.
+    /// </summary>
+    public static string? OkText { get; set; }
+    public static string? CancelText { get; set; }
+    public static string? YesText { get; set; }
+    public static string? NoText { get; set; }
+
+    private static string Text(string? overridden, string key, string fallback) =>
+        overridden
+        ?? (global::Avalonia.Application.Current?.TryGetResource(key, null, out var value) == true ? value as string : null)
+        ?? fallback;
 
     /// <summary>
     /// Shows the message box. With an <paramref name="owner"/> it is modal to that window and centered on it;
@@ -81,20 +90,20 @@ public static class VguiMessageBox
         switch (buttons)
         {
             case VguiMessageBoxButtons.Ok:
-                Add(OkText, VguiMessageBoxResult.Ok, isDefault: true, isCancel: true);
+                Add(Text(OkText, "VguiStringOk", "OK"), VguiMessageBoxResult.Ok, isDefault: true, isCancel: true);
                 break;
             case VguiMessageBoxButtons.OkCancel:
-                Add(OkText, VguiMessageBoxResult.Ok, isDefault: true);
-                Add(CancelText, VguiMessageBoxResult.Cancel, isCancel: true);
+                Add(Text(OkText, "VguiStringOk", "OK"), VguiMessageBoxResult.Ok, isDefault: true);
+                Add(Text(CancelText, "VguiStringCancel", "Cancel"), VguiMessageBoxResult.Cancel, isCancel: true);
                 break;
             case VguiMessageBoxButtons.YesNo:
-                Add(YesText, VguiMessageBoxResult.Yes, isDefault: true);
-                Add(NoText, VguiMessageBoxResult.No, isCancel: true);
+                Add(Text(YesText, "VguiStringYes", "Yes"), VguiMessageBoxResult.Yes, isDefault: true);
+                Add(Text(NoText, "VguiStringNo", "No"), VguiMessageBoxResult.No, isCancel: true);
                 break;
             case VguiMessageBoxButtons.YesNoCancel:
-                Add(YesText, VguiMessageBoxResult.Yes, isDefault: true);
-                Add(NoText, VguiMessageBoxResult.No);
-                Add(CancelText, VguiMessageBoxResult.Cancel, isCancel: true);
+                Add(Text(YesText, "VguiStringYes", "Yes"), VguiMessageBoxResult.Yes, isDefault: true);
+                Add(Text(NoText, "VguiStringNo", "No"), VguiMessageBoxResult.No);
+                Add(Text(CancelText, "VguiStringCancel", "Cancel"), VguiMessageBoxResult.Cancel, isCancel: true);
                 break;
         }
 
