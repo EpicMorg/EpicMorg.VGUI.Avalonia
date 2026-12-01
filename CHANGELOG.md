@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - Fix: the out-of-focus selection color (`SelectionBG2`) is now decided by whether the list / tree has
   keyboard focus, not the selected item; a focused list no longer shows its selection as inactive.
