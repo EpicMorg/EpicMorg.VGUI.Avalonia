@@ -40,6 +40,16 @@
     <Setter Property="UseLayoutRounding" Value="True" />
   </Style>
 
+  <!-- Selection of a list / tree that does not have keyboard focus: ListPanel.SelectedOutOfFocusBgColor
+       (SelectionBG2). Decided by the whole panel, not the item, so these are global styles: control themes
+       can't select by ancestor. -->
+  <Style Selector="ListBox:not(:focus-within) ListBoxItem:selected">
+    <Setter Property="Background" Value="{DynamicResource VguiSelectionInactive}" />
+  </Style>
+  <Style Selector="TreeView:not(:focus-within) TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Background" Value="{DynamicResource VguiSelectionInactive}" />
+  </Style>
+
   <Style Selector="vgui|Bevel">
     <Setter Property="BrightBrush" Value="{DynamicResource VguiBorderBright}" />
     <Setter Property="DarkBrush" Value="{DynamicResource VguiBorderDark}" />

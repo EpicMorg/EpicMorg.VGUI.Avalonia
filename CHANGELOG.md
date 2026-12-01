@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the out-of-focus selection color (`SelectionBG2`) is now decided by whether the list / tree has
+  keyboard focus, not the selected item; a focused list no longer shows its selection as inactive.
+
 ## 0.2.0
 
 - Menu, context menu and menu flyouts (Cut / Copy / Paste in text boxes) in VGUI style:
